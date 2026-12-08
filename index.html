@@ -1194,7 +1194,7 @@
                                 <!-- AFTER Layer -->
                                 <div class="ba-layer-after">
                                     <img class="ba-img-after w-full h-full object-cover pointer-events-none"
-                                         src="${proj.after}"
+                                         src="${proj.after || proj.afterFallback}"
                                          alt="Hasil After ${proj.title}">
                                     <span class="absolute top-3.5 right-3.5 z-10 font-mono-tech text-[11px] font-bold uppercase tracking-wider bg-cerulean text-white px-3 py-1 rounded-lg shadow">
                                         AFTER
@@ -1204,7 +1204,7 @@
                                 <!-- BEFORE Layer -->
                                 <div class="ba-layer-before">
                                     <img class="ba-img-before w-full h-full object-cover pointer-events-none"
-                                         src="${proj.before}"
+                                         src="${proj.before || proj.beforeFallback}"
                                          alt="Kondisi Before ${proj.title}">
                                     <span class="absolute top-3.5 left-3.5 z-10 font-mono-tech text-[11px] font-bold uppercase tracking-wider bg-marine/95 text-white px-3 py-1 rounded-lg border border-white/15 shadow">
                                         BEFORE
