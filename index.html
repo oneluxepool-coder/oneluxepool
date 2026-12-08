@@ -1,0 +1,1484 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OneLuxePool — Kontraktor Spesialis Kolam Renang &amp; Maintenance</title>
+    <meta name="description" content="OneLuxePool (The Art Of Water Living) — Kontraktor spesialis pembuatan kolam renang baru (Skimmer, Semi Overflow & Full Overflow), renovasi kebocoran bergaransi, finishing batu alam Palimanan & mozaik, serta maintenance rutin.">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Playfair Display, Lora, Plus Jakarta Sans, Outfit, JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Outfit:wght@500;600;700;800&family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-limestone: #FAF9F6;
+            --bg-stone-alt: #F1F5F9;
+            --bg-marine: #0A192F;
+            --bg-marine-card: #112240;
+            --text-primary: #0A192F;
+            --text-muted: #475569;
+            --accent-cerulean: #0284C7;
+            --accent-aqua: #0EA5E9;
+            --accent-glacial: #E0F2FE;
+            --border-hairline: rgba(10, 25, 47, 0.09);
+            --font-logo-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+            --font-logo-serif: 'Lora', Georgia, 'Times New Roman', serif;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-limestone);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .font-heading {
+            font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+            letter-spacing: -0.025em;
+        }
+
+        /* Gaya tulisan disamakan dengan font serif pada logo OneLuxePool */
+        .font-brand-display {
+            font-family: var(--font-logo-display);
+            letter-spacing: -0.015em;
+        }
+
+        .font-brand-serif {
+            font-family: var(--font-logo-serif);
+            letter-spacing: -0.005em;
+        }
+
+        .font-mono-tech {
+            font-family: 'JetBrains Mono', monospace;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .bg-limestone { background-color: var(--bg-limestone); }
+        .bg-stone-alt { background-color: var(--bg-stone-alt); }
+        .bg-marine { background-color: var(--bg-marine); }
+        .text-cerulean { color: var(--accent-cerulean); }
+        .bg-cerulean { background-color: var(--accent-cerulean); }
+        .text-aqua { color: var(--accent-aqua); }
+        .bg-glacial { background-color: var(--accent-glacial); }
+        .border-hairline { border-color: var(--border-hairline); }
+
+        /* Engineering Blueprint Subtle Grid */
+        .contractor-grid {
+            background-image:
+                linear-gradient(to right, rgba(2, 132, 199, 0.045) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(2, 132, 199, 0.045) 1px, transparent 1px);
+            background-size: 38px 38px;
+        }
+
+        /* Top Water Accent Shimmer Bar */
+        .top-water-accent {
+            height: 3px;
+            background: linear-gradient(90deg, #0A192F 0%, #0284C7 35%, #38BDF8 50%, #0284C7 65%, #0A192F 100%);
+            background-size: 220% 100%;
+            animation: waterShimmer 6s ease-in-out infinite;
+        }
+
+        @keyframes waterShimmer {
+            0% { background-position: 100% 0; }
+            50% { background-position: 0% 0; }
+            100% { background-position: 100% 0; }
+        }
+
+        /* CTA Shimmer & Floating WhatsApp Pulse */
+        .btn-shimmer {
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-shimmer::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -120%;
+            width: 65%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+            transform: skewX(-20deg);
+            animation: ctaSweep 4.8s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes ctaSweep {
+            0%, 72% { left: -120%; }
+            100% { left: 160%; }
+        }
+
+        @keyframes waGentlePulse {
+            0%, 100% { box-shadow: 0 10px 25px -5px rgba(5, 150, 105, 0.45), 0 0 0 0 rgba(16, 185, 129, 0.45); }
+            50% { box-shadow: 0 12px 28px -5px rgba(5, 150, 105, 0.55), 0 0 0 10px rgba(16, 185, 129, 0); }
+        }
+
+        .wa-floating-pulse {
+            animation: waGentlePulse 2.8s ease-in-out infinite;
+        }
+
+        /* Continuous Horizontal Marquee Value Strip */
+        .marquee-wrapper {
+            overflow: hidden;
+            white-space: nowrap;
+        }
+
+        .marquee-track {
+            display: inline-flex;
+            align-items: center;
+            gap: 2.25rem;
+            animation: marqueeScroll 28s linear infinite;
+        }
+
+        .marquee-wrapper:hover .marquee-track {
+            animation-play-state: paused;
+        }
+
+        @keyframes marqueeScroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* Scroll Reveal Entrance */
+        .reveal-item {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal-item.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Interactive BEFORE / AFTER Comparison Slider */
+        .ba-container {
+            position: relative;
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: pan-y;
+            cursor: ew-resize;
+        }
+
+        .ba-layer-after,
+        .ba-layer-before {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .ba-layer-before {
+            z-index: 5;
+            clip-path: inset(0 50% 0 0);
+            -webkit-clip-path: inset(0 50% 0 0);
+            will-change: clip-path;
+        }
+
+        .ba-divider-line {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 3px;
+            background-color: #FFFFFF;
+            box-shadow: 0 0 18px rgba(10, 25, 47, 0.65);
+            transform: translateX(-50%);
+            z-index: 15;
+            pointer-events: none;
+            will-change: left;
+        }
+
+        .ba-handle {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 20;
+            cursor: ew-resize;
+            will-change: left;
+        }
+
+        .ba-handle-pill {
+            transition: transform 0.16s ease, box-shadow 0.16s ease;
+        }
+
+        .ba-container:active .ba-handle-pill,
+        .ba-handle:hover .ba-handle-pill {
+            transform: scale(1.1);
+            box-shadow: 0 10px 25px rgba(2, 132, 199, 0.45);
+        }
+
+        /* Synced Range Scrubber */
+        .ba-scrubber {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 6px;
+            border-radius: 999px;
+            background: #E2E8F0;
+            outline: none;
+            cursor: ew-resize;
+        }
+
+        .ba-scrubber::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #0284C7;
+            border: 2px solid #FFFFFF;
+            box-shadow: 0 2px 6px rgba(10, 25, 47, 0.25);
+            cursor: ew-resize;
+        }
+
+        .ba-scrubber::-moz-range-thumb {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #0284C7;
+            border: 2px solid #FFFFFF;
+            box-shadow: 0 2px 6px rgba(10, 25, 47, 0.25);
+            cursor: ew-resize;
+        }
+
+        /* Calculator Value Pop */
+        .val-flash {
+            animation: valPop 0.35s ease;
+        }
+
+        @keyframes valPop {
+            0% { transform: translateY(4px); opacity: 0.55; }
+            100% { transform: translateY(0); opacity: 1; }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: var(--bg-marine); }
+        ::-webkit-scrollbar-thumb { background: var(--accent-cerulean); border-radius: 3px; }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            .top-water-accent,
+            .btn-shimmer::after,
+            .wa-floating-pulse,
+            .marquee-track,
+            .val-flash {
+                animation: none !important;
+            }
+            .reveal-item {
+                opacity: 1 !important;
+                transform: none !important;
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="selection:bg-[#0284C7] selection:text-white">
+
+    <!-- Top Shimmer Accent Strip -->
+    <div class="top-water-accent w-full"></div>
+
+    <!-- 1. STICKY HEADER -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-xl border-b border-hairline">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+            <div class="flex items-center justify-between h-20">
+                <!-- Circular OneLuxePool Brand Identity -->
+                <a href="#beranda" class="flex items-center gap-3.5 min-w-0 group">
+                    <div class="w-12 h-12 sm:w-13 sm:h-13 rounded-full overflow-hidden ring-2 ring-[#0284C7]/30 shadow-sm bg-[#E0F2FE] shrink-0 flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
+                        <img id="header-logo-img"
+                             src=""
+                             alt="OneLuxePool — The Art Of Water Living"
+                             class="w-full h-full object-cover rounded-full">
+                    </div>
+                    <div class="min-w-0">
+                        <span class="font-brand-display text-xl sm:text-2xl font-bold text-[#0A192F] leading-none block">
+                            OneLuxe<span class="text-cerulean">Pool</span>
+                        </span>
+                        <p class="font-mono-tech text-[10px] sm:text-[11px] tracking-[0.16em] uppercase text-[#475569] mt-1 truncate">
+                            THE ART OF WATER LIVING
+                        </p>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden lg:flex items-center gap-7 text-[13px] font-semibold text-[#334155]">
+                    <a href="#layanan" class="hover:text-cerulean transition-colors">Jasa Layanan</a>
+                    <a href="#portofolio" class="hover:text-cerulean transition-colors">Portofolio</a>
+                    <a href="#tahapan" class="hover:text-cerulean transition-colors">Tahapan Kerja</a>
+                    <a href="#kalkulator" class="hover:text-cerulean transition-colors">Kalkulator RAB</a>
+                    <a href="#testimoni" class="hover:text-cerulean transition-colors">Testimoni</a>
+                    <a href="#kontak" class="hover:text-cerulean transition-colors">Kontak</a>
+                </nav>
+
+                <!-- CTA & Mobile Toggle -->
+                <div class="flex items-center gap-2.5 shrink-0">
+                    <a href="https://wa.me/628211811820?text=Halo%20OneLuxePool,%20saya%20ingin%20konsultasi%20pembuatan%20/%20renovasi%20kolam%20renang."
+                       target="_blank" rel="noopener noreferrer"
+                       class="btn-shimmer hidden sm:inline-flex items-center gap-2 bg-cerulean hover:bg-[#0369A1] text-white font-bold text-xs px-4 py-3 rounded-xl transition shadow-sm">
+                        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.473 1.332 4.986L2 22l5.188-1.359a9.927 9.927 0 0 0 4.843 1.258h.004c5.515 0 9.969-4.453 9.969-9.969A9.934 9.934 0 0 0 19.08 4.92 9.914 9.914 0 0 0 12.031 2Zm5.816 14.273c-.244.688-1.422 1.316-1.969 1.398-.504.075-1.141.106-1.84-.116-.424-.135-.969-.316-1.668-.618-2.934-1.266-4.849-4.222-4.996-4.418-.146-.195-1.193-1.586-1.193-3.026 0-1.44.754-2.148 1.022-2.441.268-.293.585-.366.78-.366.195 0 .39.002.561.01.18.009.422-.068.66.503.244.586.829 2.025.902 2.172.073.146.122.317.024.512-.098.195-.146.317-.293.488-.146.171-.307.382-.439.512-.146.146-.299.305-.128.598.171.293.758 1.251 1.628 2.026 1.119.997 2.062 1.306 2.355 1.452.293.146.463.122.634-.073.171-.195.732-.854.927-1.147.195-.293.39-.244.659-.146.268.098 1.707.805 2 .951.293.146.488.22.561.342.073.122.073.707-.171 1.395Z"/>
+                        </svg>
+                        <span>Konsultasi Gratis</span>
+                    </a>
+
+                    <button id="mobile-menu-btn" aria-label="Buka Menu" class="lg:hidden p-2.5 rounded-xl text-[#0A192F] hover:bg-slate-100 border border-hairline">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Drawer -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-hairline px-5 pt-3 pb-7 space-y-1.5 shadow-xl">
+            <a href="#layanan" class="mobile-link block py-3 text-sm font-semibold text-[#0A192F] border-b border-slate-100">Jasa Layanan</a>
+            <a href="#portofolio" class="mobile-link block py-3 text-sm font-semibold text-[#0A192F] border-b border-slate-100">Portofolio</a>
+            <a href="#tahapan" class="mobile-link block py-3 text-sm font-semibold text-[#0A192F] border-b border-slate-100">Tahapan Kerja</a>
+            <a href="#kalkulator" class="mobile-link block py-3 text-sm font-semibold text-[#0A192F] border-b border-slate-100">Kalkulator RAB</a>
+            <a href="#testimoni" class="mobile-link block py-3 text-sm font-semibold text-[#0A192F] border-b border-slate-100">Testimoni</a>
+            <a href="#kontak" class="mobile-link block py-3 text-sm font-semibold text-[#0A192F]">Kontak</a>
+            <div class="pt-4">
+                <a href="https://wa.me/628211811820?text=Halo%20OneLuxePool,%20saya%20ingin%20konsultasi%20pembuatan%20/%20renovasi%20kolam%20renang."
+                   target="_blank" rel="noopener noreferrer"
+                   class="w-full flex items-center justify-center gap-2 bg-emerald-600 text-white font-bold text-xs py-3.5 rounded-xl shadow-sm">
+                    <span>Konsultasi Gratis via WhatsApp</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. HERO SECTION -->
+    <section id="beranda" class="relative bg-limestone contractor-grid border-b border-hairline overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-12 sm:py-20 lg:py-24">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+
+                <!-- Left Content Column (7 cols) -->
+                <div class="lg:col-span-7 space-y-6 reveal-item">
+                    <div class="inline-flex items-center gap-2 bg-glacial border border-[#0284C7]/25 px-3.5 py-1.5 rounded-full text-xs font-bold text-[#0369A1] uppercase tracking-wider">
+                        <span class="w-2 h-2 rounded-full bg-[#0284C7] animate-ping"></span>
+                        <span>Kontraktor Spesialis Kolam Renang</span>
+                    </div>
+
+                    <h1 class="font-brand-display text-4xl sm:text-5xl lg:text-[52px] font-bold leading-[1.12] text-[#0A192F]">
+                        Konstruksi &amp; Perawatan Kolam Renang Mewah Modern
+                    </h1>
+
+                    <!-- Core Contractor Badges -->
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-white border border-hairline text-xs font-extrabold tracking-wide text-[#0A192F] shadow-2xs uppercase">
+                            <span class="w-1.5 h-1.5 rounded-full bg-cerulean"></span> Fast Respon
+                        </span>
+                        <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-white border border-hairline text-xs font-extrabold tracking-wide text-[#0A192F] shadow-2xs uppercase">
+                            <span class="w-1.5 h-1.5 rounded-full bg-cerulean"></span> Transparan
+                        </span>
+                        <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-white border border-hairline text-xs font-extrabold tracking-wide text-[#0A192F] shadow-2xs uppercase">
+                            <span class="w-1.5 h-1.5 rounded-full bg-cerulean"></span> Detail
+                        </span>
+                    </div>
+
+                    <p class="font-brand-serif text-[15px] sm:text-[17px] text-[#334155] leading-[1.78] max-w-2xl">
+                        Melayani pembuatan kolam renang baru sistem <strong>Skimmer, Semi Overflow, dan Full Overflow</strong> dengan struktur beton bertulang mutu K-300/K-350 dan garansi anti-bocor, renovasi perbaikan kebocoran, finishing batu alam Palimanan &amp; mozaik, hingga perawatan rutin.
+                    </p>
+
+                    <!-- Primary & Secondary CTA Buttons -->
+                    <div class="flex flex-col sm:flex-row gap-3.5 pt-2">
+                        <a href="https://wa.me/628211811820?text=Halo%20OneLuxePool,%20saya%20ingin%20konsultasi%20pembuatan%20/%20renovasi%20kolam%20renang."
+                           target="_blank" rel="noopener noreferrer"
+                           class="btn-shimmer inline-flex items-center justify-center gap-2.5 bg-marine hover:bg-[#112240] text-white font-bold text-xs sm:text-sm px-7 py-4 rounded-xl shadow-lg shadow-[#0A192F]/15 transition">
+                            <svg class="w-4 h-4 text-emerald-400 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.473 1.332 4.986L2 22l5.188-1.359a9.927 9.927 0 0 0 4.843 1.258h.004c5.515 0 9.969-4.453 9.969-9.969A9.934 9.934 0 0 0 19.08 4.92 9.914 9.914 0 0 0 12.031 2Zm5.816 14.273c-.244.688-1.422 1.316-1.969 1.398-.504.075-1.141.106-1.84-.116-.424-.135-.969-.316-1.668-.618-2.934-1.266-4.849-4.222-4.996-4.418-.146-.195-1.193-1.586-1.193-3.026 0-1.44.754-2.148 1.022-2.441.268-.293.585-.366.78-.366.195 0 .39.002.561.01.18.009.422-.068.66.503.244.586.829 2.025.902 2.172.073.146.122.317.024.512-.098.195-.146.317-.293.488-.146.171-.307.382-.439.512-.146.146-.299.305-.128.598.171.293.758 1.251 1.628 2.026 1.119.997 2.062 1.306 2.355 1.452.293.146.463.122.634-.073.171-.195.732-.854.927-1.147.195-.293.39-.244.659-.146.268.098 1.707.805 2 .951.293.146.488.22.561.342.073.122.073.707-.171 1.395Z"/>
+                            </svg>
+                            <span>Konsultasi Gratis via WhatsApp</span>
+                        </a>
+                        <a href="#portofolio"
+                           class="inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-50 border border-hairline text-[#0A192F] font-bold text-xs sm:text-sm px-7 py-4 rounded-xl transition">
+                            <span>Lihat Portofolio Proyek</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Construction Showcase & Spec Summary (5 cols) -->
+                <div class="lg:col-span-5 reveal-item">
+                    <div class="relative">
+                        <div class="rounded-3xl overflow-hidden border border-hairline shadow-2xl shadow-[#0A192F]/15 bg-[#0A192F]">
+                            <img src="https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?auto=format&fit=crop&w=1000&q=85"
+                                 onerror="this.src='https://placehold.co/900x1100/0A192F/38BDF8?text=OneLuxePool+Konstruksi+Kolam'"
+                                 alt="Konstruksi Kolam Renang OneLuxePool"
+                                 class="w-full h-[390px] sm:h-[465px] object-cover transition-transform duration-700 hover:scale-105">
+                            <div class="absolute inset-0 bg-gradient-to-t from-[#0A192F]/95 via-[#0A192F]/25 to-transparent"></div>
+                            <div class="absolute bottom-0 inset-x-0 p-6 sm:p-7 space-y-3">
+                                <span class="inline-block font-mono-tech text-[10px] uppercase tracking-widest text-aqua bg-white/10 backdrop-blur-md px-2.5 py-1 rounded border border-white/15">
+                                    STANDAR KONSTRUKSI LAPANGAN
+                                </span>
+                                <p class="font-brand-serif text-xl sm:text-2xl font-bold text-white leading-snug">
+                                    Beton K-300/K-350, Garansi Anti-Bocor &amp; Sistem Skimmer / Overflow
+                                </p>
+                                <div class="grid grid-cols-3 gap-2 pt-2 border-t border-white/15 font-mono-tech text-[10px] sm:text-[11px] text-slate-200">
+                                    <div>
+                                        <span class="text-aqua block font-bold">BETON</span>
+                                        <span>K-300 / K-350</span>
+                                    </div>
+                                    <div>
+                                        <span class="text-aqua block font-bold">PROTEKSI</span>
+                                        <span>Anti-Bocor</span>
+                                    </div>
+                                    <div>
+                                        <span class="text-aqua block font-bold">SIRKULASI</span>
+                                        <span>Skimmer/Overflow</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Floating Guarantee Badge -->
+                        <div class="hidden sm:flex items-center gap-3.5 bg-white/95 backdrop-blur-md border border-hairline shadow-xl rounded-2xl p-4 absolute -top-5 -left-5">
+                            <div class="w-10 h-10 rounded-xl bg-glacial text-cerulean flex items-center justify-center font-mono-tech font-bold text-xs">
+                                100%
+                            </div>
+                            <div>
+                                <span class="block text-[10px] uppercase tracking-wider font-bold text-[#64748B]">Komitmen Mutu</span>
+                                <span class="block text-xs font-extrabold text-[#0A192F]">Garansi Anti-Bocor &amp; Presisi</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- HORIZONTAL MARQUEE VALUE TICKER -->
+    <div class="bg-marine text-white py-3.5 border-b border-white/10 marquee-wrapper" aria-label="Keunggulan Layanan OneLuxePool">
+        <div class="marquee-track font-mono-tech text-[11px] sm:text-xs font-bold tracking-wider uppercase">
+            <span class="inline-flex items-center gap-2 text-aqua"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> FAST RESPON</span>
+            <span class="text-slate-500">•</span>
+            <span class="inline-flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cerulean"></span> TRANSPARAN</span>
+            <span class="text-slate-500">•</span>
+            <span class="inline-flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cerulean"></span> DETAIL</span>
+            <span class="text-slate-500">•</span>
+            <span class="inline-flex items-center gap-2 text-emerald-300"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> GARANSI ANTI-BOCOR</span>
+            <span class="text-slate-500">•</span>
+            <span class="inline-flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cerulean"></span> MUTU BETON K-300/K-350</span>
+            <span class="text-slate-500">•</span>
+            <span class="inline-flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cerulean"></span> SURVEI LOKASI</span>
+            <span class="text-slate-500">•</span>
+            <span class="inline-flex items-center gap-2 text-aqua"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> FAST RESPON</span>
+            <span class="text-slate-500">•</span>
+            <span class="inline-flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cerulean"></span> TRANSPARAN</span>
+            <span class="text-slate-500">•</span>
+            <span class="inline-flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cerulean"></span> DETAIL</span>
+            <span class="text-slate-500">•</span>
+            <span class="inline-flex items-center gap-2 text-emerald-300"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> GARANSI ANTI-BOCOR</span>
+            <span class="text-slate-500">•</span>
+            <span class="inline-flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cerulean"></span> MUTU BETON K-300/K-350</span>
+            <span class="text-slate-500">•</span>
+            <span class="inline-flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cerulean"></span> SURVEI LOKASI</span>
+        </div>
+    </div>
+
+    <!-- 3. JASA LAYANAN (BENTO GRID BERNOMOR 01 - 04) -->
+    <section id="layanan" class="py-16 sm:py-24 bg-white border-b border-hairline">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14 reveal-item">
+                <div class="max-w-2xl">
+                    <span class="font-mono-tech text-xs uppercase tracking-widest text-cerulean font-bold">01 // Spesialisasi Pekerjaan</span>
+                    <h2 class="font-heading text-3xl sm:text-5xl font-extrabold text-[#0A192F] mt-2 leading-tight">
+                        Jasa Layanan
+                    </h2>
+                </div>
+                <p class="font-brand-serif text-sm sm:text-[15px] text-[#475569] max-w-md leading-[1.75]">
+                    Layanan kontraktor kolam renang menyeluruh dari pengerjaan struktur beton baru, perbaikan kebocoran, finishing batu alam, hingga maintenance rutin.
+                </p>
+            </div>
+
+            <!-- Bento Grid 01 - 04 -->
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+                <!-- 01 -->
+                <div class="reveal-item md:col-span-7 bg-limestone p-7 sm:p-8 rounded-3xl border border-hairline hover:border-[#0284C7]/45 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <span class="font-mono-tech text-sm font-bold text-cerulean bg-glacial px-3.5 py-1 rounded-lg">01</span>
+                            <span class="text-[11px] font-semibold uppercase tracking-wider text-[#64748B]">Konstruksi Baru</span>
+                        </div>
+                        <h3 class="font-heading text-2xl sm:text-3xl font-bold text-[#0A192F] mb-3">
+                            Pembuatan Kolam Renang Baru
+                        </h3>
+                        <p class="font-brand-serif text-sm sm:text-[15px] text-[#475569] leading-[1.75] mb-6">
+                            Pengerjaan sistem <strong>Skimmer, Semi Overflow &amp; Full Overflow</strong> dari galian hingga siap renang: perakitan pembesian rangkap, pengecoran beton mutu K-300/K-350, instalasi pemipaan, ruang pompa, dan sand filter.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-hairline text-xs font-semibold text-[#0A192F]">
+                        <div class="flex flex-wrap gap-4">
+                            <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cerulean"></span> Skimmer, Semi &amp; Full Overflow</span>
+                            <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cerulean"></span> Beton K-300/K-350 Bergaransi</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 02 -->
+                <div class="reveal-item md:col-span-5 bg-marine text-white p-7 sm:p-8 rounded-3xl shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <span class="font-mono-tech text-sm font-bold text-aqua bg-white/10 px-3.5 py-1 rounded-lg">02</span>
+                            <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Perbaikan &amp; Upgrade</span>
+                        </div>
+                        <h3 class="font-heading text-2xl sm:text-3xl font-bold text-white mb-3">
+                            Renovasi &amp; Perbaikan Kebocoran
+                        </h3>
+                        <p class="font-brand-serif text-sm sm:text-[15px] text-slate-300 leading-[1.75] mb-6">
+                            Injeksi beton pada titik retak struktur, pelapisan ulang waterproofing multi-lapis, penggantian keramik/mozaik yang terlepas, serta peremajaan jalur pemipaan dan mesin sirkulasi.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-white/10 flex items-center justify-between gap-2 text-xs font-mono-tech text-aqua">
+                        <span>✓ Injeksi Beton &amp; Waterproofing</span>
+                    </div>
+                </div>
+
+                <!-- 03 -->
+                <div class="reveal-item md:col-span-5 bg-limestone p-7 sm:p-8 rounded-3xl border border-hairline hover:border-[#0284C7]/45 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <span class="font-mono-tech text-sm font-bold text-cerulean bg-glacial px-3.5 py-1 rounded-lg">03</span>
+                            <span class="text-[11px] font-semibold uppercase tracking-wider text-[#64748B]">Estetika Permukaan</span>
+                        </div>
+                        <h3 class="font-heading text-2xl sm:text-3xl font-bold text-[#0A192F] mb-3">
+                            Finishing Batu Alam &amp; Mozaik
+                        </h3>
+                        <p class="font-brand-serif text-sm sm:text-[15px] text-[#475569] leading-[1.75] mb-6">
+                            Pemasangan mozaik kolam renang, batu alam hijau Sukabumi &amp; Palimanan, serta coping bibir kolam yang presisi, tahan lumut, dan nyaman dipijak.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-hairline flex items-center justify-between gap-2 text-xs font-semibold text-[#0A192F]">
+                        <div class="flex items-center gap-2">
+                            <span class="w-1.5 h-1.5 rounded-full bg-cerulean"></span>
+                            <span>Mozaik, Sukabumi &amp; Palimanan</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 04 -->
+                <div class="reveal-item md:col-span-7 bg-limestone p-7 sm:p-8 rounded-3xl border border-hairline hover:border-[#0284C7]/45 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <span class="font-mono-tech text-sm font-bold text-cerulean bg-glacial px-3.5 py-1 rounded-lg">04</span>
+                            <span class="text-[11px] font-semibold uppercase tracking-wider text-[#64748B]">Perawatan Berkala</span>
+                        </div>
+                        <h3 class="font-heading text-2xl sm:text-3xl font-bold text-[#0A192F] mb-3">
+                            Perawatan Rutin (Maintenance)
+                        </h3>
+                        <p class="font-brand-serif text-sm sm:text-[15px] text-[#475569] leading-[1.75] mb-6">
+                            Vacuum lantai &amp; dinding, sikat garis air, backwash/rinse sand filter, pengecekan keseimbangan pH &amp; klorin/kaporit, serta perawatan pompa secara terjadwal agar air tetap jernih sehat.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-hairline text-xs font-semibold text-[#0A192F]">
+                        <div class="flex flex-wrap gap-4">
+                            <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cerulean"></span> Vacuum, Sikat &amp; Filter</span>
+                            <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cerulean"></span> Water Treatment Terukur</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. PORTOFOLIO BEFORE / AFTER INTERAKTIF (URUT VERTIKAL: JAKARTA, BEKASI, BOGOR, TASIKMALAYA) -->
+    <section id="portofolio" class="py-16 sm:py-24 bg-limestone border-b border-hairline">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-10">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal-item">
+                <div>
+                    <span class="font-mono-tech text-xs uppercase tracking-widest text-cerulean font-bold">02 // Bukti Pengerjaan Lapangan</span>
+                    <h2 class="font-heading text-3xl sm:text-5xl font-extrabold text-[#0A192F] mt-2 leading-tight">
+                        Portofolio Before / After
+                    </h2>
+                </div>
+                <p class="font-brand-serif text-sm sm:text-[15px] text-[#475569] max-w-md leading-[1.75]">
+                    Geser langsung pada setiap foto proyek di bawah ini untuk membandingkan tahap <strong>Before (Konstruksi)</strong> dan hasil <strong>After (Jadi)</strong>.
+                </p>
+            </div>
+
+            <!-- Vertical Stack of Project Cards -->
+            <div id="projects-stack" class="space-y-10 sm:space-y-12"></div>
+        </div>
+    </section>
+
+    <!-- 5. TAHAPAN KERJA (01 - 05) -->
+    <section id="tahapan" class="py-16 sm:py-24 bg-white border-b border-hairline">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+            <div class="max-w-2xl mb-14 reveal-item">
+                <span class="font-mono-tech text-xs uppercase tracking-widest text-cerulean font-bold">03 // Alur Pengerjaan Terukur</span>
+                <h2 class="font-heading text-3xl sm:text-5xl font-extrabold text-[#0A192F] mt-2 leading-tight">
+                    Tahapan Kerja
+                </h2>
+                <p class="font-brand-serif text-sm sm:text-[15px] text-[#475569] mt-3 leading-[1.75]">
+                    Setiap proyek dijalankan secara sistematis, transparan, dan detail dari konsultasi awal hingga serah terima serta perawatan berkala.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
+                <!-- Step 01 -->
+                <div class="reveal-item bg-limestone p-6 rounded-2xl border border-hairline flex flex-col justify-between">
+                    <div>
+                        <span class="font-mono-tech text-xs font-extrabold text-cerulean bg-glacial px-3 py-1 rounded-md inline-block mb-4">TAHAP 01</span>
+                        <h3 class="font-heading text-lg font-bold text-[#0A192F] mb-2">Konsultasi &amp; Survei</h3>
+                        <p class="font-brand-serif text-xs sm:text-sm text-[#475569] leading-relaxed">
+                            Diskusi kebutuhan konsep, sistem sirkulasi (Skimmer/Overflow), serta peninjauan lokasi langsung.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Step 02 -->
+                <div class="reveal-item bg-limestone p-6 rounded-2xl border border-hairline flex flex-col justify-between">
+                    <div>
+                        <span class="font-mono-tech text-xs font-extrabold text-cerulean bg-glacial px-3 py-1 rounded-md inline-block mb-4">TAHAP 02</span>
+                        <h3 class="font-heading text-lg font-bold text-[#0A192F] mb-2">Desain &amp; RAB Transparan</h3>
+                        <p class="font-brand-serif text-xs sm:text-sm text-[#475569] leading-relaxed">
+                            Penyusunan rencana ukuran, spesifikasi material, dan rincian estimasi anggaran yang jelas.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Step 03 -->
+                <div class="reveal-item bg-limestone p-6 rounded-2xl border border-hairline flex flex-col justify-between">
+                    <div>
+                        <span class="font-mono-tech text-xs font-extrabold text-cerulean bg-glacial px-3 py-1 rounded-md inline-block mb-4">TAHAP 03</span>
+                        <h3 class="font-heading text-lg font-bold text-[#0A192F] mb-2">Struktur Beton &amp; Pemipaan</h3>
+                        <p class="font-brand-serif text-xs sm:text-sm text-[#475569] leading-relaxed">
+                            Pekerjaan galian, pembesian rangkap, pengecoran beton K-300/K-350, serta instalasi pipa &amp; ruang mesin.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Step 04 -->
+                <div class="reveal-item bg-limestone p-6 rounded-2xl border border-hairline flex flex-col justify-between">
+                    <div>
+                        <span class="font-mono-tech text-xs font-extrabold text-cerulean bg-glacial px-3 py-1 rounded-md inline-block mb-4">TAHAP 04</span>
+                        <h3 class="font-heading text-lg font-bold text-[#0A192F] mb-2">Finishing &amp; Uji Kebocoran</h3>
+                        <p class="font-brand-serif text-xs sm:text-sm text-[#475569] leading-relaxed">
+                            Waterproofing, pemasangan batu alam/mozaik, uji rendam/kebocoran, dan instalasi pompa &amp; filter.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Step 05 -->
+                <div class="reveal-item bg-marine text-white p-6 rounded-2xl flex flex-col justify-between">
+                    <div>
+                        <span class="font-mono-tech text-xs font-extrabold text-aqua bg-white/10 px-3 py-1 rounded-md inline-block mb-4">TAHAP 05</span>
+                        <h3 class="font-heading text-lg font-bold text-white mb-2">Serah Terima &amp; Perawatan</h3>
+                        <p class="font-brand-serif text-xs sm:text-sm text-slate-300 leading-relaxed">
+                            Penjernihan air awal, serah terima garansi anti-bocor, serta opsi paket maintenance rutin.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. KALKULATOR SIMULASI ESTIMASI BIAYA & KAPASITAS POMPA (OTOMATIS) -->
+    <section id="kalkulator" class="py-16 sm:py-24 bg-limestone contractor-grid border-b border-hairline">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+            <div class="reveal-item grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden border border-hairline shadow-2xl bg-white">
+                
+                <!-- Left Dark Marine Info & Hotline Panel (5 cols) -->
+                <div class="lg:col-span-5 bg-marine text-white p-8 sm:p-10 lg:p-12 flex flex-col justify-between space-y-8">
+                    <div class="space-y-6">
+                        <span class="font-mono-tech text-xs uppercase tracking-widest text-aqua font-bold block">
+                            04 // SIMULASI RAB &amp; MESIN
+                        </span>
+
+                        <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-white leading-[1.15]">
+                            Kalkulator Simulasi Estimasi Biaya &amp; Kapasitas Pompa
+                        </h2>
+
+                        <p class="font-brand-serif text-sm sm:text-[15px] text-slate-300 leading-[1.78]">
+                            Hitung otomatis luas permukaan (m²), volume air (m³ &amp; liter), rekomendasi kapasitas pompa &amp; sand filter, serta kisaran RAB konstruksi kolam renang Anda secara real-time.
+                        </p>
+
+                        <div class="pt-5 border-t border-white/10 space-y-3.5 text-xs sm:text-sm text-slate-200">
+                            <div class="flex items-start gap-3">
+                                <span class="text-aqua font-bold mt-0.5">&#10003;</span>
+                                <span>Termasuk beton K-300/K-350 &amp; waterproofing</span>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <span class="text-aqua font-bold mt-0.5">&#10003;</span>
+                                <span>Otomatis menghitung kapasitas pompa (HP) &amp; filter</span>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <span class="text-aqua font-bold mt-0.5">&#10003;</span>
+                                <span>Kirim ringkasan perhitungan langsung ke WhatsApp</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-6 border-t border-white/10 space-y-2">
+                        <span class="font-mono-tech text-[11px] uppercase tracking-widest text-slate-400 block">
+                            HOTLINE KONSULTASI
+                        </span>
+                        <a href="https://wa.me/628211811820" target="_blank" rel="noopener noreferrer"
+                           class="font-mono-tech text-2xl sm:text-3xl font-bold text-aqua hover:underline block">
+                            0821-1811-820
+                        </a>
+                        <p class="text-xs text-slate-400 leading-relaxed">
+                            Fast respon untuk penawaran RAB resmi &amp; jadwal survei.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Right Interactive Form & Output Panel (7 cols) -->
+                <div class="lg:col-span-7 bg-white p-6 sm:p-10 lg:p-12 space-y-6">
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div>
+                            <label for="calc-panjang" class="block text-xs font-extrabold text-[#0A192F] mb-2">
+                                Panjang (m)
+                            </label>
+                            <input id="calc-panjang" type="number" min="1" max="50" step="0.5" value="8"
+                                   class="w-full px-4 py-3.5 rounded-2xl bg-limestone border border-hairline font-mono-tech text-base font-bold text-[#0A192F] focus:outline-none focus:border-cerulean focus:bg-white transition">
+                        </div>
+
+                        <div>
+                            <label for="calc-lebar" class="block text-xs font-extrabold text-[#0A192F] mb-2">
+                                Lebar (m)
+                            </label>
+                            <input id="calc-lebar" type="number" min="1" max="30" step="0.5" value="4"
+                                   class="w-full px-4 py-3.5 rounded-2xl bg-limestone border border-hairline font-mono-tech text-base font-bold text-[#0A192F] focus:outline-none focus:border-cerulean focus:bg-white transition">
+                        </div>
+
+                        <div>
+                            <label for="calc-kedalaman" class="block text-xs font-extrabold text-[#0A192F] mb-2">
+                                Kedalaman Rata-rata (m)
+                            </label>
+                            <input id="calc-kedalaman" type="number" min="0.6" max="3" step="0.1" value="1.4"
+                                   class="w-full px-4 py-3.5 rounded-2xl bg-limestone border border-hairline font-mono-tech text-base font-bold text-[#0A192F] focus:outline-none focus:border-cerulean focus:bg-white transition">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="calc-sistem" class="block text-xs font-extrabold text-[#0A192F] mb-2">
+                                Sistem Sirkulasi
+                            </label>
+                            <select id="calc-sistem"
+                                    class="w-full px-4 py-3.5 rounded-2xl bg-limestone border border-hairline text-sm font-bold text-[#0A192F] focus:outline-none focus:border-cerulean focus:bg-white transition">
+                                <option value="skimmer" selected>Skimmer</option>
+                                <option value="semi">Semi Overflow</option>
+                                <option value="full">Full Overflow</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="calc-finishing" class="block text-xs font-extrabold text-[#0A192F] mb-2">
+                                Pilihan Finishing
+                            </label>
+                            <select id="calc-finishing"
+                                    class="w-full px-4 py-3.5 rounded-2xl bg-limestone border border-hairline text-sm font-bold text-[#0A192F] focus:outline-none focus:border-cerulean focus:bg-white transition">
+                                <option value="keramik" selected>Keramik Standar Kolam</option>
+                                <option value="mozaik">Mozaik Kolam Renang</option>
+                                <option value="batu-alam">Batu Alam Hijau Sukabumi / Palimanan</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="calc-lokasi" class="block text-xs font-extrabold text-[#0A192F] mb-2">
+                            Kota / Lokasi Rencana Proyek
+                        </label>
+                        <input id="calc-lokasi" type="text" placeholder="Contoh: Depok / Jakarta Selatan / Bekasi"
+                               class="w-full px-4 py-3.5 rounded-2xl bg-limestone border border-hairline text-sm font-medium text-[#0A192F] placeholder:text-[#94A3B8] focus:outline-none focus:border-cerulean focus:bg-white transition">
+                    </div>
+
+                    <!-- Result Card Box (Tanpa menampilkan tarif per-meter) -->
+                    <div class="bg-limestone border border-hairline rounded-3xl p-6 sm:p-7 space-y-5">
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pb-5 border-b border-hairline">
+                            <div>
+                                <span class="block text-xs font-semibold text-[#64748B]">Luas Permukaan</span>
+                                <span id="calc-area" class="font-mono-tech text-xl sm:text-2xl font-bold text-[#0A192F] mt-1 block">32 m²</span>
+                            </div>
+
+                            <div>
+                                <span class="block text-xs font-semibold text-[#64748B]">Volume Air</span>
+                                <span id="calc-volume" class="font-mono-tech text-lg sm:text-xl font-bold text-cerulean mt-1 block">44,8 m³ (44.800 L)</span>
+                            </div>
+
+                            <div>
+                                <span class="block text-xs font-semibold text-[#64748B]">Rekomendasi Pompa</span>
+                                <span id="calc-pump" class="font-mono-tech text-sm sm:text-base font-bold text-[#0A192F] mt-1.5 block">1 HP + Sand Filter 24"</span>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2.5">
+                            <span class="font-mono-tech text-[11px] font-bold uppercase tracking-widest text-cerulean block">
+                                KISARAN ESTIMASI RAB
+                            </span>
+                            <div id="calc-cost-range" class="font-mono-tech text-2xl sm:text-3xl font-extrabold text-[#0A192F] leading-snug">
+                                Rp 99.200.000 &ndash; Rp 114.100.000
+                            </div>
+                            <div class="inline-block bg-white border border-hairline rounded-full px-3.5 py-1.5 text-[11px] font-medium text-[#64748B]">
+                                *Estimasi awal sebelum survei
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Send Simulation to WhatsApp Button -->
+                    <a id="calc-wa-link"
+                       href="https://wa.me/628211811820?text=Halo%20OneLuxePool,%20saya%20ingin%20konsultasi%20hasil%20simulasi%20RAB%20kolam%20renang."
+                       target="_blank" rel="noopener noreferrer"
+                       class="btn-shimmer w-full inline-flex items-center justify-center gap-3 bg-cerulean hover:bg-[#0369A1] text-white font-bold text-sm px-6 py-4 rounded-2xl shadow-lg shadow-[#0284C7]/25 transition">
+                        <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.473 1.332 4.986L2 22l5.188-1.359a9.927 9.927 0 0 0 4.843 1.258h.004c5.515 0 9.969-4.453 9.969-9.969A9.934 9.934 0 0 0 19.08 4.92 9.914 9.914 0 0 0 12.031 2Zm5.816 14.273c-.244.688-1.422 1.316-1.969 1.398-.504.075-1.141.106-1.84-.116-.424-.135-.969-.316-1.668-.618-2.934-1.266-4.849-4.222-4.996-4.418-.146-.195-1.193-1.586-1.193-3.026 0-1.44.754-2.148 1.022-2.441.268-.293.585-.366.78-.366.195 0 .39.002.561.01.18.009.422-.068.66.503.244.586.829 2.025.902 2.172.073.146.122.317.024.512-.098.195-.146.317-.293.488-.146.171-.307.382-.439.512-.146.146-.299.305-.128.598.171.293.758 1.251 1.628 2.026 1.119.997 2.062 1.306 2.355 1.452.293.146.463.122.634-.073.171-.195.732-.854.927-1.147.195-.293.39-.244.659-.146.268.098 1.707.805 2 .951.293.146.488.22.561.342.073.122.073.707-.171 1.395Z"/>
+                        </svg>
+                        <span>Kirim Hasil Simulasi ke WhatsApp</span>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. TESTIMONI KLIEN -->
+    <section id="testimoni" class="py-16 sm:py-24 bg-white border-b border-hairline">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+            <div class="max-w-2xl mb-12 reveal-item">
+                <span class="font-mono-tech text-xs uppercase tracking-widest text-cerulean font-bold">05 // Kepercayaan Klien</span>
+                <h2 class="font-heading text-3xl sm:text-5xl font-extrabold text-[#0A192F] mt-2 leading-tight">
+                    Testimoni Klien
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <article class="reveal-item bg-limestone p-7 rounded-3xl border border-hairline flex flex-col justify-between">
+                    <p class="font-brand-serif text-sm text-[#334155] leading-[1.78] mb-6">
+                        “Pengerjaan struktur dan pemipaan rapi, progres selalu dilaporkan dengan jelas, dan hasilnya sesuai ekspektasi keluarga.”
+                    </p>
+                    <div class="pt-4 border-t border-hairline">
+                        <div class="font-heading font-bold text-sm text-[#0A192F]">Bapak Hendra</div>
+                        <div class="font-mono-tech text-xs text-[#64748B]">Proyek Kolam Renang — Jakarta</div>
+                    </div>
+                </article>
+
+                <article class="reveal-item bg-limestone p-7 rounded-3xl border border-hairline flex flex-col justify-between">
+                    <p class="font-brand-serif text-sm text-[#334155] leading-[1.78] mb-6">
+                        “Kolam yang tadinya rembes berhasil diperbaiki dengan tuntas dan finishing batu alamnya terlihat bersih serta presisi.”
+                    </p>
+                    <div class="pt-4 border-t border-hairline">
+                        <div class="font-heading font-bold text-sm text-[#0A192F]">Ibu Ratna</div>
+                        <div class="font-mono-tech text-xs text-[#64748B]">Renovasi &amp; Finishing — Bekasi</div>
+                    </div>
+                </article>
+
+                <article class="reveal-item bg-limestone p-7 rounded-3xl border border-hairline flex flex-col justify-between">
+                    <p class="font-brand-serif text-sm text-[#334155] leading-[1.78] mb-6">
+                        “Respon cepat, rincian pekerjaan transparan, dan perawatan rutinnya bikin air kolam selalu jernih.”
+                    </p>
+                    <div class="pt-4 border-t border-hairline">
+                        <div class="font-heading font-bold text-sm text-[#0A192F]">Bapak Dimas</div>
+                        <div class="font-mono-tech text-xs text-[#64748B]">Konstruksi &amp; Maintenance — Bogor</div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. CENTERED DARK MARINE FOOTER (OTOMATIS KE GOOGLE MAPS, WHATSAPP, INSTAGRAM, FACEBOOK) -->
+    <footer id="kontak" class="bg-marine text-white pt-16 pb-14">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 text-center space-y-8">
+            
+            <!-- Centered Circular Logo & Brand -->
+            <div class="flex flex-col items-center space-y-4">
+                <div class="w-24 h-24 rounded-full overflow-hidden ring-2 ring-aqua/45 shadow-xl bg-white/10 flex items-center justify-center">
+                    <img id="footer-logo-img"
+                         src=""
+                         alt="Logo OneLuxePool"
+                         class="w-full h-full object-cover rounded-full">
+                </div>
+                <div>
+                    <div class="font-brand-display text-3xl sm:text-4xl font-bold text-white leading-none">
+                        OneLuxe<span class="text-aqua">Pool</span>
+                    </div>
+                    <p class="font-mono-tech text-[11px] sm:text-xs tracking-[0.22em] uppercase text-slate-300 mt-2.5">
+                        THE ART OF WATER LIVING
+                    </p>
+                </div>
+            </div>
+
+            <!-- Wilayah Layanan & Alamat Kantor Card -->
+            <div class="bg-[#112240]/85 border border-white/10 rounded-3xl px-6 py-7 sm:px-10 sm:py-8 shadow-lg space-y-3">
+                <span class="font-mono-tech text-[11px] sm:text-xs font-bold uppercase tracking-[0.18em] text-aqua block">
+                    WILAYAH LAYANAN &amp; ALAMAT KANTOR
+                </span>
+                <p class="text-base sm:text-lg font-bold text-aqua">
+                    Melayani Jabodetabek, Pulau Jawa &amp; Sekitarnya
+                </p>
+                <p class="text-sm sm:text-base text-slate-200 leading-relaxed max-w-lg mx-auto">
+                    Jl. Moch Nail No.5, Bakti Jaya, Kec. Sukmajaya,<br>
+                    Kota Depok, Jawa Barat 16418
+                </p>
+                <div class="pt-2">
+                    <a href="https://www.google.com/maps/search/?api=1&query=Jl.+Moch+Nail+No.5,+Bakti+Jaya,+Kec.+Sukmajaya,+Kota+Depok,+Jawa+Barat+16418"
+                       target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center justify-center gap-2 text-sm font-semibold text-aqua hover:text-sky-300 underline underline-offset-4 transition">
+                        <svg class="w-4 h-4 text-rose-400 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/>
+                        </svg>
+                        <span>Buka Lokasi di Google Maps</span>
+                        <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- 3 Stacked Interactive Social & Contact Pill Buttons dengan Dot Status + Ikon Resmi SVG -->
+            <div class="flex flex-col items-center gap-3.5 max-w-sm mx-auto">
+                <a href="https://wa.me/628211811820?text=Halo%20OneLuxePool,%20saya%20ingin%20konsultasi%20pembuatan%20/%20renovasi%20kolam%20renang."
+                   target="_blank" rel="noopener noreferrer"
+                   class="w-full inline-flex items-center justify-center gap-3 bg-[#112240] hover:bg-[#172e54] border border-white/15 hover:border-emerald-400/50 text-white font-semibold text-sm px-6 py-3.5 rounded-full transition shadow-sm">
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
+                    <svg class="w-4 h-4 text-emerald-400 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.473 1.332 4.986L2 22l5.188-1.359a9.927 9.927 0 0 0 4.843 1.258h.004c5.515 0 9.969-4.453 9.969-9.969A9.934 9.934 0 0 0 19.08 4.92 9.914 9.914 0 0 0 12.031 2Zm5.816 14.273c-.244.688-1.422 1.316-1.969 1.398-.504.075-1.141.106-1.84-.116-.424-.135-.969-.316-1.668-.618-2.934-1.266-4.849-4.222-4.996-4.418-.146-.195-1.193-1.586-1.193-3.026 0-1.44.754-2.148 1.022-2.441.268-.293.585-.366.78-.366.195 0 .39.002.561.01.18.009.422-.068.66.503.244.586.829 2.025.902 2.172.073.146.122.317.024.512-.098.195-.146.317-.293.488-.146.171-.307.382-.439.512-.146.146-.299.305-.128.598.171.293.758 1.251 1.628 2.026 1.119.997 2.062 1.306 2.355 1.452.293.146.463.122.634-.073.171-.195.732-.854.927-1.147.195-.293.39-.244.659-.146.268.098 1.707.805 2 .951.293.146.488.22.561.342.073.122.073.707-.171 1.395Z"/>
+                    </svg>
+                    <span>WhatsApp: 0821-1811-820</span>
+                </a>
+
+                <a href="https://www.instagram.com/oneluxepool/"
+                   target="_blank" rel="noopener noreferrer"
+                   class="w-full inline-flex items-center justify-center gap-3 bg-[#112240] hover:bg-[#172e54] border border-white/15 hover:border-pink-400/50 text-white font-semibold text-sm px-6 py-3.5 rounded-full transition shadow-sm">
+                    <span class="w-2.5 h-2.5 rounded-full bg-pink-400 shrink-0"></span>
+                    <svg class="w-4 h-4 text-pink-400 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25zM12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/>
+                    </svg>
+                    <span>Instagram: @oneluxepool</span>
+                </a>
+
+                <a href="https://www.facebook.com/search/top?q=Oneluxe%20Pool"
+                   target="_blank" rel="noopener noreferrer"
+                   class="w-full inline-flex items-center justify-center gap-3 bg-[#112240] hover:bg-[#172e54] border border-white/15 hover:border-sky-400/50 text-white font-semibold text-sm px-6 py-3.5 rounded-full transition shadow-sm">
+                    <span class="w-2.5 h-2.5 rounded-full bg-sky-400 shrink-0"></span>
+                    <svg class="w-4 h-4 text-sky-400 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/>
+                    </svg>
+                    <span>Facebook: Oneluxe Pool</span>
+                </a>
+            </div>
+
+            <!-- Copyright Line -->
+            <div class="pt-6 border-t border-white/10 text-xs text-slate-400 leading-relaxed">
+                <p>&copy; 2026 OneLuxePool. All Rights Reserved. &bull; Kontraktor Spesialis Kolam Renang, Renovasi &amp; Maintenance</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/628211811820?text=Halo%20OneLuxePool,%20saya%20ingin%20konsultasi%20pembuatan%20/%20renovasi%20kolam%20renang."
+       target="_blank" rel="noopener noreferrer"
+       aria-label="Chat WhatsApp OneLuxePool"
+       class="wa-floating-pulse fixed bottom-5 right-5 z-40 inline-flex items-center gap-2.5 px-5 py-3.5 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm transition-transform hover:scale-105">
+        <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.473 1.332 4.986L2 22l5.188-1.359a9.927 9.927 0 0 0 4.843 1.258h.004c5.515 0 9.969-4.453 9.969-9.969A9.934 9.934 0 0 0 19.08 4.92 9.914 9.914 0 0 0 12.031 2Zm5.816 14.273c-.244.688-1.422 1.316-1.969 1.398-.504.075-1.141.106-1.84-.116-.424-.135-.969-.316-1.668-.618-2.934-1.266-4.849-4.222-4.996-4.418-.146-.195-1.193-1.586-1.193-3.026 0-1.44.754-2.148 1.022-2.441.268-.293.585-.366.78-.366.195 0 .39.002.561.01.18.009.422-.068.66.503.244.586.829 2.025.902 2.172.073.146.122.317.024.512-.098.195-.146.317-.293.488-.146.171-.307.382-.439.512-.146.146-.299.305-.128.598.171.293.758 1.251 1.628 2.026 1.119.997 2.062 1.306 2.355 1.452.293.146.463.122.634-.073.171-.195.732-.854.927-1.147.195-.293.39-.244.659-.146.268.098 1.707.805 2 .951.293.146.488.22.561.342.073.122.073.707-.171 1.395Z"/>
+        </svg>
+        <span>WhatsApp</span>
+    </a>
+
+    <!-- Lightbox Modal untuk "Lihat Detail Foto" -->
+    <div id="photo-modal" class="hidden fixed inset-0 z-50 bg-[#0A192F]/90 backdrop-blur-md p-4 sm:p-6 overflow-y-auto">
+        <div class="max-w-4xl mx-auto my-6 bg-white rounded-3xl overflow-hidden shadow-2xl border border-hairline">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-hairline bg-limestone">
+                <div>
+                    <span id="modal-city" class="font-mono-tech text-xs font-bold text-cerulean uppercase"></span>
+                    <h3 id="modal-title" class="font-brand-display text-lg sm:text-xl font-bold text-[#0A192F]"></h3>
+                </div>
+                <button id="modal-close-btn" type="button" aria-label="Tutup Detail Foto"
+                        class="w-10 h-10 rounded-xl bg-white border border-hairline text-[#0A192F] hover:bg-slate-100 font-bold text-lg flex items-center justify-center">
+                    &times;
+                </button>
+            </div>
+            <div class="p-5 sm:p-7 grid grid-cols-1 md:grid-cols-2 gap-5 bg-white">
+                <div class="space-y-2">
+                    <span class="inline-block font-mono-tech text-[11px] font-bold uppercase tracking-wider bg-marine text-white px-3 py-1 rounded-lg">
+                        BEFORE (KONSTRUKSI)
+                    </span>
+                    <img id="modal-before-img" src="" alt="Foto Detail Before" class="w-full h-64 sm:h-80 object-cover rounded-2xl border border-hairline">
+                </div>
+                <div class="space-y-2">
+                    <span class="inline-block font-mono-tech text-[11px] font-bold uppercase tracking-wider bg-cerulean text-white px-3 py-1 rounded-lg">
+                        AFTER (JADI)
+                    </span>
+                    <img id="modal-after-img" src="" alt="Foto Detail After" class="w-full h-64 sm:h-80 object-cover rounded-2xl border border-hairline">
+                </div>
+            </div>
+            <div class="px-6 py-4 bg-limestone border-t border-hairline flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <p id="modal-spec" class="font-mono-tech text-xs text-[#475569]"></p>
+                <a id="modal-wa-btn" href="#" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center justify-center gap-2 bg-cerulean hover:bg-[#0369A1] text-white font-bold text-xs px-5 py-3 rounded-xl transition">
+                    <span>Konsultasi Model Serupa &rarr;</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            // 1. Logo OneLuxePool SVG Data-URI otomatis (ombak biru membentuk angka 1 + tulisan OneLuxePool)
+            // Akan otomatis menggantikan img/logo.png jika file lokal belum ada, dan langsung memakai img/logo.png saat folder img/ dipasang
+            const oneLuxeLogoSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220">
+                <defs>
+                    <radialGradient id="bgGrad" cx="50%" cy="45%" r="55%">
+                        <stop offset="0%" stop-color="#FFFFFF"/>
+                        <stop offset="68%" stop-color="#E0F2FE"/>
+                        <stop offset="100%" stop-color="#BAE6FD"/>
+                    </radialGradient>
+                    <linearGradient id="waveDark" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#0284C7"/>
+                        <stop offset="100%" stop-color="#0A2E73"/>
+                    </linearGradient>
+                    <linearGradient id="waveLight" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#38BDF8"/>
+                        <stop offset="100%" stop-color="#0284C7"/>
+                    </linearGradient>
+                </defs>
+                <circle cx="110" cy="110" r="108" fill="url(#bgGrad)" stroke="#7DD3FC" stroke-width="3"/>
+                <g transform="translate(22, 54)">
+                    <!-- Ombak biru berlapis membentuk angka 1 -->
+                    <path d="M10 34 C22 14, 46 12, 60 22 C44 21, 28 28, 18 42 Z" fill="url(#waveLight)"/>
+                    <path d="M6 52 C20 32, 46 28, 60 32 L54 102 C62 104, 70 102, 76 98 C66 108, 52 112, 16 112 C24 106, 28 96, 30 82 L34 46 C24 48, 14 52, 6 52 Z" fill="url(#waveDark)"/>
+                    <path d="M48 40 L58 34 L52 98 C46 98, 42 94, 43 84 Z" fill="url(#waveLight)" opacity="0.9"/>
+                    <!-- Tulisan OneLuxePool -->
+                    <text x="68" y="80" font-family="Georgia, 'Times New Roman', serif" font-weight="bold" font-size="18.5" fill="#0A2E73">OneLuxe<tspan fill="#0284C7">Pool</tspan></text>
+                    <line x1="69" y1="90" x2="84" y2="90" stroke="#0A2E73" stroke-width="1.2"/>
+                    <text x="87" y="92.5" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="6.8" fill="#0A2E73">The Art Of Water Living</text>
+                    <line x1="163" y1="90" x2="177" y2="90" stroke="#0A2E73" stroke-width="1.2"/>
+                </g>
+            </svg>`;
+            const logoFallbackUri = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(oneLuxeLogoSvg);
+
+            function applyLogoFallback(imgEl) {
+                if (!imgEl) return;
+                imgEl.src = 'img/logo.png';
+                imgEl.addEventListener('error', function onErr() {
+                    imgEl.removeEventListener('error', onErr);
+                    imgEl.src = logoFallbackUri;
+                });
+            }
+            applyLogoFallback(document.getElementById('header-logo-img'));
+            applyLogoFallback(document.getElementById('footer-logo-img'));
+
+            // 2. Mobile menu toggle
+            const menuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (menuBtn && mobileMenu) {
+                menuBtn.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('hidden');
+                });
+                mobileMenu.querySelectorAll('.mobile-link').forEach((link) => {
+                    link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+                });
+            }
+
+            // 3. Data 4 Proyek Before/After Urut Vertikal (Jakarta, Bekasi, Bogor, Tasikmalaya)
+            const projects = [
+                {
+                    id: 'jakarta',
+                    city: 'Jakarta',
+                    spec: '8m x 4m • Full Overflow • Batu Palimanan & Mozaik',
+                    title: 'Konstruksi Kolam Renang Full Overflow 8m x 4m',
+                    desc: 'Pembangunan kolam renang baru ukuran 8m x 4m sistem Full Overflow lengkap dengan gutter keliling, balancing tank, pembesian rangkap & cor beton K-350, finishing batu alam Palimanan & mozaik.',
+                    before: 'img/jakarta-before.jpg',
+                    after: 'img/jakarta-after.jpg',
+                    beforeFallback: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1200&q=80',
+                    afterFallback: 'https://images.unsplash.com/photo-1575429198097-0414ec08e8cd?auto=format&fit=crop&w=1200&q=80',
+                    waText: 'Halo OneLuxePool, saya ingin konsultasi model serupa proyek Jakarta (Konstruksi Kolam Renang Full Overflow 8m x 4m).'
+                },
+                {
+                    id: 'bekasi',
+                    city: 'Bekasi',
+                    spec: '7m x 3.5m • Semi Overflow • Batu Sukabumi',
+                    title: 'Konstruksi Kolam Renang Semi Overflow 7m x 3.5m',
+                    desc: 'Pembuatan kolam renang keluarga sistem Semi Overflow dengan struktur beton bertulang mutu K-300, pelapisan waterproofing anti-bocor multi-lapis, instalasi ruang pompa & sand filter, serta finishing batu alam Sukabumi.',
+                    before: 'img/bekasi-before.jpg',
+                    after: 'img/bekasi-after.jpg',
+                    beforeFallback: 'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1200&q=80',
+                    afterFallback: 'https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?auto=format&fit=crop&w=1200&q=80',
+                    waText: 'Halo OneLuxePool, saya ingin konsultasi model serupa proyek Bekasi (Konstruksi Kolam Renang Semi Overflow 7m x 3.5m).'
+                },
+                {
+                    id: 'bogor',
+                    city: 'Bogor',
+                    spec: '10m x 5m • Renovasi Total • Waterproofing & Keramik Mozaik',
+                    title: 'Renovasi Total & Pemasangan Mozaik Kolam 10m x 5m',
+                    desc: 'Perbaikan kebocoran menyeluruh dengan injeksi beton, pelapisan waterproofing anti-bocor multi-lapis, instalasi ruang pompa & sand filter, serta finishing mozaik biru.',
+                    before: 'img/bogor-before.jpg',
+                    after: 'img/bogor-after.jpg',
+                    beforeFallback: 'https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=1200&q=80',
+                    afterFallback: 'https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=1200&q=80',
+                    waText: 'Halo OneLuxePool, saya ingin konsultasi model serupa proyek Bogor (Renovasi Total & Pemasangan Mozaik Kolam 10m x 5m).'
+                },
+                {
+                    id: 'tasikmalaya',
+                    city: 'Tasikmalaya',
+                    spec: '9m x 4m • Skimmer Box • Batu Palimanan & Mozaik',
+                    title: 'Konstruksi Kolam Renang Skimmer 9m x 4m',
+                    desc: 'Pembangunan kolam renang hunian sistem Skimmer Box dengan pengecoran beton mutu K-300/K-350, instalasi pipa sirkulasi presisi, garansi anti-bocor, serta finishing batu alam Palimanan & mozaik.',
+                    before: 'img/tasikmalaya-before.jpg',
+                    after: 'img/tasikmalaya-after.jpg',
+                    beforeFallback: 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1200&q=80',
+                    afterFallback: 'https://images.unsplash.com/photo-1519824145371-296894a0daa9?auto=format&fit=crop&w=1200&q=80',
+                    waText: 'Halo OneLuxePool, saya ingin konsultasi model serupa proyek Tasikmalaya (Konstruksi Kolam Renang Skimmer 9m x 4m).'
+                }
+            ];
+
+            const stackContainer = document.getElementById('projects-stack');
+            const photoModal = document.getElementById('photo-modal');
+            const modalCity = document.getElementById('modal-city');
+            const modalTitle = document.getElementById('modal-title');
+            const modalSpec = document.getElementById('modal-spec');
+            const modalBeforeImg = document.getElementById('modal-before-img');
+            const modalAfterImg = document.getElementById('modal-after-img');
+            const modalWaBtn = document.getElementById('modal-wa-btn');
+            const modalCloseBtn = document.getElementById('modal-close-btn');
+
+            function openProjectModal(proj) {
+                if (!photoModal) return;
+                modalCity.textContent = `📍 ${proj.city}`;
+                modalTitle.textContent = proj.title;
+                modalSpec.textContent = proj.spec;
+                modalBeforeImg.onerror = () => { modalBeforeImg.src = proj.beforeFallback; };
+                modalAfterImg.onerror = () => { modalAfterImg.src = proj.afterFallback; };
+                modalBeforeImg.src = proj.before;
+                modalAfterImg.src = proj.after;
+                modalWaBtn.href = `https://wa.me/628211811820?text=${encodeURIComponent(proj.waText)}`;
+                photoModal.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeProjectModal() {
+                if (!photoModal) return;
+                photoModal.classList.add('hidden');
+                document.body.style.overflow = '';
+            }
+
+            if (modalCloseBtn) modalCloseBtn.addEventListener('click', closeProjectModal);
+            if (photoModal) {
+                photoModal.addEventListener('click', (e) => {
+                    if (e.target === photoModal) closeProjectModal();
+                });
+            }
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && photoModal && !photoModal.classList.contains('hidden')) {
+                    closeProjectModal();
+                }
+            });
+
+            if (stackContainer) {
+                projects.forEach((proj) => {
+                    const article = document.createElement('article');
+                    article.className = 'reveal-item bg-white rounded-3xl border border-hairline shadow-xl overflow-hidden';
+
+                    const waUrl = `https://wa.me/628211811820?text=${encodeURIComponent(proj.waText)}`;
+
+                    article.innerHTML = `
+                        <div class="p-3.5 sm:p-5">
+                            <div class="ba-container relative w-full h-[330px] sm:h-[460px] rounded-2xl overflow-hidden bg-slate-950">
+                                <!-- AFTER Layer -->
+                                <div class="ba-layer-after">
+                                    <img class="ba-img-after w-full h-full object-cover pointer-events-none"
+                                         src="${proj.after}"
+                                         alt="Hasil After ${proj.title}">
+                                    <span class="absolute top-3.5 right-3.5 z-10 font-mono-tech text-[11px] font-bold uppercase tracking-wider bg-cerulean text-white px-3 py-1 rounded-lg shadow">
+                                        AFTER
+                                    </span>
+                                </div>
+
+                                <!-- BEFORE Layer -->
+                                <div class="ba-layer-before">
+                                    <img class="ba-img-before w-full h-full object-cover pointer-events-none"
+                                         src="${proj.before}"
+                                         alt="Kondisi Before ${proj.title}">
+                                    <span class="absolute top-3.5 left-3.5 z-10 font-mono-tech text-[11px] font-bold uppercase tracking-wider bg-marine/95 text-white px-3 py-1 rounded-lg border border-white/15 shadow">
+                                        BEFORE
+                                    </span>
+                                </div>
+
+                                <!-- Vertical Divider Line -->
+                                <div class="ba-divider-line"></div>
+
+                                <!-- Center Circular Handle -->
+                                <div class="ba-handle" aria-label="Geser pembanding Before dan After">
+                                    <div class="ba-handle-pill w-12 h-12 rounded-full bg-white text-[#0A192F] shadow-2xl border-2 border-cerulean flex items-center justify-center font-bold text-sm">
+                                        &#8644;
+                                    </div>
+                                </div>
+
+                                <!-- Bottom Center Dark Pill Hint -->
+                                <div class="absolute bottom-3.5 left-1/2 -translate-x-1/2 z-20 pointer-events-none">
+                                    <span class="inline-flex items-center gap-1.5 bg-marine/90 backdrop-blur-md text-white text-[11px] sm:text-xs font-semibold px-4 py-1.5 rounded-full border border-white/15 shadow-lg whitespace-nowrap">
+                                        <span>&#8644; Geser Before / After</span>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Scrubber & Caption Area -->
+                        <div class="px-5 sm:px-8 pb-7 pt-2 space-y-5">
+                            <div class="space-y-2.5">
+                                <div class="flex items-center justify-between font-mono-tech text-[10px] sm:text-xs font-bold tracking-wider uppercase">
+                                    <span class="text-[#475569]">BEFORE (KONSTRUKSI)</span>
+                                    <span class="ba-pct-label text-cerulean">BEFORE 50%</span>
+                                    <span class="text-[#475569]">AFTER (JADI)</span>
+                                </div>
+                                <input type="range" min="0" max="100" value="50"
+                                       aria-label="Penggeser persentase Before dan After ${proj.city}"
+                                       class="ba-scrubber w-full">
+                            </div>
+
+                            <div class="space-y-2.5 pt-1">
+                                <div class="inline-flex items-center gap-1.5 text-cerulean font-bold text-xs sm:text-sm">
+                                    <span aria-hidden="true">&#128205;</span>
+                                    <span>${proj.city}</span>
+                                </div>
+
+                                <p class="font-mono-tech text-xs text-[#475569] leading-relaxed">
+                                    ${proj.spec}
+                                </p>
+
+                                <h3 class="font-brand-display text-2xl sm:text-3xl font-bold text-[#0A192F] leading-snug">
+                                    ${proj.title}
+                                </h3>
+
+                                <p class="font-brand-serif text-sm sm:text-[15px] text-[#334155] leading-[1.78]">
+                                    ${proj.desc}
+                                </p>
+                            </div>
+
+                            <div class="pt-4 border-t border-hairline flex flex-wrap items-center justify-between gap-3">
+                                <button type="button"
+                                        class="btn-detail-foto text-xs sm:text-sm font-bold text-[#0A192F] hover:text-cerulean underline-offset-4 hover:underline transition">
+                                    Lihat Detail Foto
+                                </button>
+
+                                <a href="${waUrl}"
+                                   target="_blank" rel="noopener noreferrer"
+                                   class="inline-flex items-center gap-2 bg-glacial hover:bg-[#bae6fd] text-[#0369A1] font-bold text-xs sm:text-sm px-5 py-3 rounded-full transition">
+                                    <span>Konsultasi Model Serupa &rarr;</span>
+                                </a>
+                            </div>
+                        </div>
+                    `;
+
+                    stackContainer.appendChild(article);
+
+                    const beforeImgEl = article.querySelector('.ba-img-before');
+                    const afterImgEl = article.querySelector('.ba-img-after');
+                    if (beforeImgEl) beforeImgEl.onerror = () => { beforeImgEl.src = proj.beforeFallback; };
+                    if (afterImgEl) afterImgEl.onerror = () => { afterImgEl.src = proj.afterFallback; };
+
+                    const detailBtn = article.querySelector('.btn-detail-foto');
+                    if (detailBtn) {
+                        detailBtn.addEventListener('click', () => openProjectModal(proj));
+                    }
+
+                    const stage = article.querySelector('.ba-container');
+                    const beforeLayer = article.querySelector('.ba-layer-before');
+                    const divider = article.querySelector('.ba-divider-line');
+                    const handle = article.querySelector('.ba-handle');
+                    const scrubber = article.querySelector('.ba-scrubber');
+                    const pctLabel = article.querySelector('.ba-pct-label');
+
+                    let userInteracted = false;
+                    let peekRafId = null;
+
+                    function updateSlider(pct) {
+                        const clamped = Math.max(0, Math.min(100, pct));
+                        const rightInset = (100 - clamped).toFixed(2);
+                        beforeLayer.style.clipPath = `inset(0 ${rightInset}% 0 0)`;
+                        beforeLayer.style.webkitClipPath = `inset(0 ${rightInset}% 0 0)`;
+                        divider.style.left = `${clamped}%`;
+                        handle.style.left = `${clamped}%`;
+                        scrubber.value = Math.round(clamped);
+                        pctLabel.textContent = `BEFORE ${Math.round(clamped)}%`;
+                    }
+
+                    function stopAutoPeek() {
+                        userInteracted = true;
+                        if (peekRafId) {
+                            cancelAnimationFrame(peekRafId);
+                            peekRafId = null;
+                        }
+                    }
+
+                    function startAutoPeek() {
+                        if (userInteracted || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+                        const start = performance.now();
+                        const duration = 2200;
+                        function step(now) {
+                            if (userInteracted) return;
+                            const t = Math.min(1, (now - start) / duration);
+                            const wave = Math.sin(t * Math.PI * 2) * 14;
+                            updateSlider(50 + wave);
+                            if (t < 1) {
+                                peekRafId = requestAnimationFrame(step);
+                            } else {
+                                updateSlider(50);
+                            }
+                        }
+                        peekRafId = requestAnimationFrame(step);
+                    }
+
+                    if ('IntersectionObserver' in window) {
+                        const peekObserver = new IntersectionObserver((entries) => {
+                            entries.forEach((entry) => {
+                                if (entry.isIntersecting && !userInteracted) {
+                                    startAutoPeek();
+                                    peekObserver.unobserve(entry.target);
+                                }
+                            });
+                        }, { threshold: 0.45 });
+                        peekObserver.observe(stage);
+                    }
+
+                    let dragging = false;
+                    const updateFromClientX = (clientX) => {
+                        const rect = stage.getBoundingClientRect();
+                        if (!rect.width) return;
+                        const relX = clientX - rect.left;
+                        updateSlider((relX / rect.width) * 100);
+                    };
+
+                    stage.addEventListener('pointerdown', (e) => {
+                        stopAutoPeek();
+                        dragging = true;
+                        stage.setPointerCapture(e.pointerId);
+                        updateFromClientX(e.clientX);
+                    });
+                    stage.addEventListener('pointermove', (e) => {
+                        if (!dragging) return;
+                        updateFromClientX(e.clientX);
+                    });
+                    stage.addEventListener('pointerup', (e) => {
+                        dragging = false;
+                        if (stage.hasPointerCapture(e.pointerId)) {
+                            stage.releasePointerCapture(e.pointerId);
+                        }
+                    });
+                    stage.addEventListener('pointercancel', () => { dragging = false; });
+
+                    scrubber.addEventListener('input', (e) => {
+                        stopAutoPeek();
+                        updateSlider(Number(e.target.value));
+                    });
+                });
+            }
+
+            // 4. Scroll reveal observer
+            const revealEls = document.querySelectorAll('.reveal-item');
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('is-visible');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.08 });
+                revealEls.forEach((el) => observer.observe(el));
+            } else {
+                revealEls.forEach((el) => el.classList.add('is-visible'));
+            }
+
+            // 5. Kalkulator Otomatis (Dasar internal Rp 3.100.000/m2 tanpa ditampilkan di layar)
+            const pInput = document.getElementById('calc-panjang');
+            const lInput = document.getElementById('calc-lebar');
+            const dInput = document.getElementById('calc-kedalaman');
+            const sSelect = document.getElementById('calc-sistem');
+            const fSelect = document.getElementById('calc-finishing');
+            const locInput = document.getElementById('calc-lokasi');
+
+            const areaEl = document.getElementById('calc-area');
+            const volEl = document.getElementById('calc-volume');
+            const pumpEl = document.getElementById('calc-pump');
+            const costRangeEl = document.getElementById('calc-cost-range');
+            const calcWaLink = document.getElementById('calc-wa-link');
+
+            function formatIDR(num) {
+                const rounded = Math.round(num / 100000) * 100000;
+                return 'Rp ' + rounded.toLocaleString('id-ID');
+            }
+
+            function formatDecimalID(num, digits = 1) {
+                return Number(num.toFixed(digits)).toLocaleString('id-ID', {
+                    minimumFractionDigits: 0,
+                    maximumFractionDigits: digits
+                });
+            }
+
+            function updateCalculator() {
+                const p = Math.max(0.5, parseFloat(pInput?.value) || 0);
+                const l = Math.max(0.5, parseFloat(lInput?.value) || 0);
+                const d = Math.max(0.3, parseFloat(dInput?.value) || 0);
+                const sistem = sSelect?.value || 'skimmer';
+                const finishing = fSelect?.value || 'keramik';
+                const lokasi = (locInput?.value || '').trim();
+
+                const area = p * l;
+                const volumeM3 = area * d;
+                const volumeLiters = Math.round(volumeM3 * 1000);
+
+                let pumpSpec = '1 HP + Sand Filter 24"';
+                if (volumeM3 > 110) {
+                    pumpSpec = '3 HP + Sand Filter 36"';
+                } else if (volumeM3 > 75) {
+                    pumpSpec = '2 HP + Sand Filter 32"';
+                } else if (volumeM3 > 50) {
+                    pumpSpec = '1.5 HP + Sand Filter 28"';
+                }
+
+                // Kalkulasi internal otomatis (Rp 3.100.000/m2)
+                const internalUnitRate = 3100000;
+                const systemMultiplier = sistem === 'full' ? 1.18 : (sistem === 'semi' ? 1.10 : 1.0);
+                const finishingMultiplier = finishing === 'batu-alam' ? 1.12 : (finishing === 'mozaik' ? 1.08 : 1.0);
+                const depthMultiplier = d > 1.5 ? 1 + ((d - 1.5) * 0.15) : 1.0;
+
+                const minCost = area * internalUnitRate * systemMultiplier * finishingMultiplier * depthMultiplier;
+                const maxCost = minCost * 1.15;
+
+                const areaText = `${formatDecimalID(area, 1)} m²`;
+                const volText = `${formatDecimalID(volumeM3, 1)} m³ (${volumeLiters.toLocaleString('id-ID')} L)`;
+                const rangeText = `${formatIDR(minCost)} – ${formatIDR(maxCost)}`;
+
+                if (areaEl) areaEl.textContent = areaText;
+                if (volEl) volEl.textContent = volText;
+                if (pumpEl) pumpEl.textContent = pumpSpec;
+                if (costRangeEl) {
+                    costRangeEl.textContent = rangeText;
+                    costRangeEl.classList.remove('val-flash');
+                    void costRangeEl.offsetWidth;
+                    costRangeEl.classList.add('val-flash');
+                }
+
+                if (calcWaLink) {
+                    const sistemLabel = sistem === 'full' ? 'Full Overflow' : (sistem === 'semi' ? 'Semi Overflow' : 'Skimmer');
+                    const finLabel = finishing === 'batu-alam'
+                        ? 'Batu Alam Hijau Sukabumi / Palimanan'
+                        : (finishing === 'mozaik' ? 'Mozaik Kolam Renang' : 'Keramik Standar Kolam');
+                    const lokasiLine = lokasi ? `\n- Lokasi Proyek: ${lokasi}` : '';
+                    const msg = `Halo OneLuxePool, saya ingin konsultasi hasil simulasi RAB kolam renang:\n- Ukuran: ${formatDecimalID(p, 1)}m x ${formatDecimalID(l, 1)}m (Kedalaman ${formatDecimalID(d, 1)}m)\n- Luas & Volume: ${areaText} | ${volText}\n- Sistem Sirkulasi: ${sistemLabel}\n- Pilihan Finishing: ${finLabel}\n- Rekomendasi Mesin: ${pumpSpec}\n- Kisaran Estimasi RAB: ${rangeText}${lokasiLine}`;
+                    calcWaLink.href = `https://wa.me/628211811820?text=${encodeURIComponent(msg)}`;
+                }
+            }
+
+            [pInput, lInput, dInput, sSelect, fSelect, locInput].forEach((el) => {
+                if (el) {
+                    el.addEventListener('input', updateCalculator);
+                    el.addEventListener('change', updateCalculator);
+                }
+            });
+            updateCalculator();
+        })();
+    </script>
+</body>
+</html>
